@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="A fictional ferry operator, three desks, and a team that always has another meeting. A local, offline workspace by Munch."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <title>MunchShift · CEO</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ffbe60'/%3E%3Cpath d='M6 23V9l10 11L26 9v14' fill='none' stroke='%23101b28' stroke-linejoin='round' stroke-width='4'/%3E%3C/svg%3E"
+    />
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <div class="floor">
+      <header class="bar">
+        <div class="brand" translate="no">
+          <b>M</b>
+          <div>
+            <h1>MunchShift</h1>
+            <span>by <em>Munch</em></span>
+          </div>
+        </div>
+        <div class="switch" role="radiogroup" aria-label="Desk">
+          <button role="radio" data-role="ceo" aria-label="CEO">
+            <i data-icon="case"></i>CEO <kbd>1</kbd>
+          </button>
+          <button role="radio" data-role="engineer" aria-label="Engineer">
+            <i data-icon="code"></i>Engineer <kbd>2</kbd>
+          </button>
+          <button role="radio" data-role="analyst" aria-label="Analyst">
+            <i data-icon="bars"></i>Analyst <kbd>3</kbd>
+          </button>
+        </div>
+        <div class="commands">
+          <button id="appearance" aria-label="Toggle dark mode"></button>
+          <button class="pause" aria-label="Pause simulation"></button
+          ><button
+            class="boss"
+            aria-haspopup="dialog"
+            aria-keyshortcuts="Escape"
+          >
+            <i data-icon="grid"></i>Spreadsheet <kbd>esc</kbd>
+          </button>
+        </div>
+      </header>
+      <div class="ribbon" aria-label="Fictional stock prices">
+        <strong><i data-icon="pulse"></i>Market</strong>
+        <div class="tape"><div id="quotes"></div></div>
+      </div>
+      <main class="workspace">
+        <aside class="left">
+          <section class="panel">
+            <div class="heading">
+              <h2><i data-icon="calendar"></i>Agenda</h2>
+              <span class="clock"></span>
+            </div>
+            <div id="schedule"></div>
+          </section>
+          <section class="panel">
+            <div class="heading">
+              <h2><i data-icon="bars"></i>Projects</h2>
+              <span id="projectPct"></span>
+            </div>
+            <div id="targets"></div>
+          </section>
+          <section class="panel library">
+            <div class="heading">
+              <h2><i data-icon="folder"></i>Files</h2>
+              <span id="fileCount"></span>
+            </div>
+            <label class="search"
+              ><i data-icon="search"></i
+              ><input
+                type="search"
+                name="search"
+                aria-label="Search files"
+                autocomplete="off"
+                placeholder="Search files…"
+            /></label>
+            <div id="files"></div>
+          </section>
+        </aside>
+        <div class="center">
+          <section class="panel activity">
+            <div class="meter-label">
+              <h2><i data-icon="pulse"></i>Desk activity</h2>
+              <strong id="energy"></strong>
+            </div>
+            <div
+              class="track"
+              role="meter"
+              aria-label="Activity"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <div></div>
+            </div>
+            <div class="boost-row">
+              <span id="hint">Type to raise activity</span
+              ><button id="boost" aria-label="Raise activity">
+                + Activity
+              </button>
+            </div>
+          </section>
+          <section class="panel editor">
+            <div class="heading">
+              <h2><i data-icon="file"></i>Live draft</h2>
+              <span id="words"></span
+              ><button id="next" aria-label="Next file" title="Next file">
+                <i data-icon="next"></i>
+              </button>
+            </div>
+            <div class="paper" tabindex="0" role="region" aria-label="Document">
+              <div class="paper-id">
+                <strong id="company"></strong><span id="folio"></span>
+              </div>
+              <h3></h3>
+              <p id="subtitle"></p>
+              <figure>
+                <figcaption>
+                  <span id="metric"></span><strong id="trend"></strong>
+                </figcaption>
+                <svg
+                  id="chart"
+                  viewBox="0 0 520 86"
+                  role="img"
+                  aria-label="Fictional hourly activity"
+                ></svg>
+                <div class="axis">
+                  <span>06:00</span><span>09:00</span><span>12:00</span
+                  ><span>15:00</span><span>18:00</span>
+                </div>
+              </figure>
+              <div class="draft"></div>
+            </div>
+            <div class="docFoot">
+              <span id="writing"></span
+              ><button id="finish">Show full draft</button>
+            </div>
+          </section>
+        </div>
+        <aside class="right">
+          <section class="panel mail">
+            <div class="heading">
+              <h2><i data-icon="mail"></i>Inbox</h2>
+              <div class="tabs">
+                <button id="now">Now</button><button id="later">Later</button>
+              </div>
+            </div>
+            <div id="messages"></div>
+          </section>
+          <section class="panel channel">
+            <div class="heading">
+              <h2><i data-icon="chat"></i>Team chat</h2>
+              <button id="mute">Hush</button>
+            </div>
+            <div id="pings"></div>
+          </section>
+        </aside>
+      </main>
+      <footer class="foot">
+        <span
+          ><i data-icon="shield"></i>Fictional workspace · Runs locally</span
+        >
+        <div id="notice" role="status"></div>
+        <button id="shuffle">
+          <i data-icon="shuffle"></i>Reshuffle the day
+        </button>
+      </footer>
+    </div>
+    <div id="sheet" hidden></div>
+    <script>
+      /*CODE*/
+    </script>
+  </body>
+</html>

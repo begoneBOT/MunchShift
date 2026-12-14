@@ -1,19 +1,22 @@
 # MunchShift
 
-[Launch MunchShift](https://begonebot.github.io/MunchShift/) · [Download the offline app](https://github.com/begoneBOT/MunchShift/raw/main/MunchShift.html)
+[Open MunchShift](https://begonebot.github.io/MunchShift/) · [Download the offline app](https://github.com/begoneBOT/MunchShift/raw/refs/heads/main/MunchShift.html)
 
-Double-click **MunchShift.html** to start a fictional work shift. The whole desk runs offline in one browser tab. Each reload shuffles the companies, meetings and numbers.
+Spend a simulated day at Ternline, a fictional ferry company. Switch between three desks, skim the inbox, review a live draft and edit the team capacity workbook. Everything runs in one tab. Save the HTML file to use it offline.
 
-| Key | Action |
-| --- | --- |
-| 1 | CEO desk |
-| 2 | Engineer desk |
-| 3 | Analyst desk |
-| Esc | Switch to the spreadsheet or return to your desk |
-| Letters and numbers | Raise the activity level |
+## Try a shift
 
-## About this copy
+- Pick CEO, Engineer or Analyst with the buttons or keys **1**, **2**, **3**. Each desk remembers its latest file, inbox and chat while you switch.
+- Type letters and numbers outside search fields or tap **+ Activity**. Watch the activity meter, quotes, chat and meetings. All prices and business data are fictional.
+- Open a file, show the whole draft or replay it. Choose **Pause** to freeze the simulation. It also pauses while the tab is hidden or the workbook is open.
+- Use **Spreadsheet** or **Esc** to switch views. Select a cell, enter a value and press **Enter**. **F2** opens the formula bar. Delta is Actual minus Plan. Clear an override to restore the calculation. Undo and redo are available on the toolbar.
+- The theme starts black. Select the sun or moon to change it. Only that preference is saved when browser storage is available.
+- **Reshuffle the day** and reload both reset all three desks and discard workbook edits.
 
-This repository holds the standalone edition and its identical GitHub Pages build in `docs/index.html`. The editable development sources remain in the original Grok Build workspace. MunchShift adapts the original Fauxcus build with a new title, wordmark and icon. The concept was inspired by lookingbusy.com. This is an independent project.
+## Development
 
-[Original MIT license](LICENSE)
+The current edition uses plain JavaScript, CSS and SVG. It includes no runtime dependencies. The first release was a different implementation, preserved with its original license in [the historical snapshot](https://github.com/begoneBOT/MunchShift/tree/beb9232).
+
+Use Node.js 24 or newer. Run `npm run build` to generate both `MunchShift.html` and `docs/index.html`. Run `npm run check` to compare them against the sources. To run the simulated interaction tests, install test dependencies with `npm ci`, then run `npm test`.
+
+GitHub Pages serves the docs folder on main. [MIT license](LICENSE)
