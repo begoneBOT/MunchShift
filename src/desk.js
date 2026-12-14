@@ -58,7 +58,8 @@ let clockTimer,
   paused = false,
   showing = false,
   returnFocus;
-const sheet = createSheet($("#sheet"), () => showSheet(false));
+// Keep the workbook out of the initial render, then reuse its edits and history.
+let sheet;
 function stopped() {
   return paused || showing || document.visibilityState === "hidden";
 }
@@ -71,9 +72,10 @@ function showSheet(show) {
   if (show === showing) return;
   showing = show;
   const floor = $(".floor");
+  if (show) returnFocus = document.activeElement;
   floor.toggleAttribute("inert", show);
   if (show) {
-    returnFocus = document.activeElement;
+    sheet ??= createSheet($("#sheet"), () => showSheet(false));
     sheet.open();
   } else {
     sheet.close();
@@ -119,8 +121,7 @@ function sync() {
   if (!stopped()) {
     clockTimer = setInterval(tick, 1000);
     writeNext();
-  }
-  updateDraft();
+  } else updateDraft();
 }
 function tick() {
   seconds++;
@@ -332,21 +333,30 @@ function writeNext() {
   if (position < body.length && !stopped())
     typingTimer = setTimeout(writeNext, 125 - energy * 0.83);
 }
+const draftText = $(".draft"),
+  wordCount = $("#words"),
+  writingState = $("#writing"),
+  finishButton = $("#finish");
+function setText(element, text) {
+  if (element.textContent !== text) element.textContent = text;
+}
 function updateDraft() {
   const body = studio.files[doc].body,
     text = body.slice(0, position);
   const finished = position === body.length;
-  $(".draft").textContent = text;
-  $(".draft").classList.toggle("typing", !finished && !stopped());
-  $("#words").textContent =
-    (text.trim() ? text.trim().split(/\s+/).length : 0) + " words";
-  $("#writing").textContent = finished
-    ? "Draft complete"
-    : stopped()
-      ? "On hold"
-      : "Writing…";
-  $("#finish").textContent = finished ? "Replay draft" : "Show full draft";
-  $("#finish").hidden = !!motion?.matches;
+  setText(draftText, text);
+  draftText.classList.toggle("typing", !finished && !stopped());
+  setText(
+    wordCount,
+    (text.trim() ? text.trim().split(/\s+/).length : 0) + " words",
+  );
+  setText(
+    writingState,
+    finished ? "Draft complete" : stopped() ? "On hold" : "Writing…",
+  );
+  setText(finishButton, finished ? "Replay draft" : "Show full draft");
+  if (finishButton.hidden !== !!motion?.matches)
+    finishButton.hidden = !!motion?.matches;
 }
 function initials(name) {
   return name
@@ -545,7 +555,7 @@ $("#next").onclick = () => openFile((doc + 1) % studio.files.length);
 search.oninput = renderFiles;
 $("#shuffle").onclick = () => {
   day = seed();
-  sheet.reset();
+  sheet?.reset();
   switchDesk(role, true);
   say("New shift ready");
 };

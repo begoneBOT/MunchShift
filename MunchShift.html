@@ -953,6 +953,9 @@ figcaption strong,
 #sheet[hidden] {
   display: none !important;
 }
+html:has(#sheet:not([hidden])) {
+  overflow: hidden;
+}
 #sheet {
   --pine: #116043;
   --leaf: #147b52;
@@ -1397,6 +1400,12 @@ figcaption strong,
     display: none;
   }
 }
+@media (pointer: coarse) {
+  #sheet .formula-text,
+  .floor .search input {
+    font-size: 16px;
+  }
+}
 @media (pointer: coarse) and (min-height: 520px) {
   #sheet {
     --row: 44px;
@@ -1407,10 +1416,8 @@ figcaption strong,
   }
 }
 @media (max-height: 460px) {
-  #sheet .book-tools {
-    display: none;
-  }
   #sheet .book-title,
+  #sheet .book-tools,
   #sheet .formula-row {
     padding-block: 2px;
   }
@@ -1422,6 +1429,26 @@ figcaption strong,
   }
   #sheet .book-head th {
     height: 27px;
+  }
+}
+/* Share a row in landscape so the grid and edit controls stay reachable. */
+@media (max-height: 460px) and (min-width: 540px) {
+  #sheet .sheet-app {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+  }
+  #sheet :is(.book-title, .book-view, .sheet-tabs) {
+    grid-column: 1 / -1;
+  }
+  #sheet :is(.book-unit, .book-calc, .sheet-keys) {
+    display: none;
+  }
+  #sheet .book-tools {
+    padding-inline: 5px;
+  }
+  #sheet .formula-row {
+    min-width: 0;
+    padding-inline: 4px;
   }
 }
 :root:not(.light) #sheet {
@@ -2426,7 +2453,8 @@ function createSheet(host, onExit) {
       ];
     });
     r = 2;
-    c = 3;
+    // Start on Plan on phones so the team names remain in view.
+    c = window.innerWidth < 540 ? 1 : 3;
     history.length = future.length = 0;
     savedFocus = null;
     finish();
@@ -2510,7 +2538,8 @@ let clockTimer,
   paused = false,
   showing = false,
   returnFocus;
-const sheet = createSheet($("#sheet"), () => showSheet(false));
+// Keep the workbook out of the initial render, then reuse its edits and history.
+let sheet;
 function stopped() {
   return paused || showing || document.visibilityState === "hidden";
 }
@@ -2523,9 +2552,10 @@ function showSheet(show) {
   if (show === showing) return;
   showing = show;
   const floor = $(".floor");
+  if (show) returnFocus = document.activeElement;
   floor.toggleAttribute("inert", show);
   if (show) {
-    returnFocus = document.activeElement;
+    sheet ??= createSheet($("#sheet"), () => showSheet(false));
     sheet.open();
   } else {
     sheet.close();
@@ -2571,8 +2601,7 @@ function sync() {
   if (!stopped()) {
     clockTimer = setInterval(tick, 1000);
     writeNext();
-  }
-  updateDraft();
+  } else updateDraft();
 }
 function tick() {
   seconds++;
@@ -2784,21 +2813,30 @@ function writeNext() {
   if (position < body.length && !stopped())
     typingTimer = setTimeout(writeNext, 125 - energy * 0.83);
 }
+const draftText = $(".draft"),
+  wordCount = $("#words"),
+  writingState = $("#writing"),
+  finishButton = $("#finish");
+function setText(element, text) {
+  if (element.textContent !== text) element.textContent = text;
+}
 function updateDraft() {
   const body = studio.files[doc].body,
     text = body.slice(0, position);
   const finished = position === body.length;
-  $(".draft").textContent = text;
-  $(".draft").classList.toggle("typing", !finished && !stopped());
-  $("#words").textContent =
-    (text.trim() ? text.trim().split(/\s+/).length : 0) + " words";
-  $("#writing").textContent = finished
-    ? "Draft complete"
-    : stopped()
-      ? "On hold"
-      : "Writing…";
-  $("#finish").textContent = finished ? "Replay draft" : "Show full draft";
-  $("#finish").hidden = !!motion?.matches;
+  setText(draftText, text);
+  draftText.classList.toggle("typing", !finished && !stopped());
+  setText(
+    wordCount,
+    (text.trim() ? text.trim().split(/\s+/).length : 0) + " words",
+  );
+  setText(
+    writingState,
+    finished ? "Draft complete" : stopped() ? "On hold" : "Writing…",
+  );
+  setText(finishButton, finished ? "Replay draft" : "Show full draft");
+  if (finishButton.hidden !== !!motion?.matches)
+    finishButton.hidden = !!motion?.matches;
 }
 function initials(name) {
   return name
@@ -2997,7 +3035,7 @@ $("#next").onclick = () => openFile((doc + 1) % studio.files.length);
 search.oninput = renderFiles;
 $("#shuffle").onclick = () => {
   day = seed();
-  sheet.reset();
+  sheet?.reset();
   switchDesk(role, true);
   say("New shift ready");
 };

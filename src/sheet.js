@@ -354,7 +354,8 @@ function createSheet(host, onExit) {
       ];
     });
     r = 2;
-    c = 3;
+    // Start on Plan on phones so the team names remain in view.
+    c = window.innerWidth < 540 ? 1 : 3;
     history.length = future.length = 0;
     savedFocus = null;
     finish();

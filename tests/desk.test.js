@@ -237,7 +237,12 @@ test("Escape toggles the sheet, editing and navigation preserve values", async (
 
 test("Narrow screens can select a cell, edit and return without keyboard shortcuts", async (t) => {
   const { q, click, type } = await desk(t, { width: 375 });
+  assert.equal(q("#sheet table"), null);
+  await click(q("#shuffle"));
+  assert.equal(q("#sheet table"), null);
   await click(q(".boss"));
+  assert.equal(q(".namebox").textContent, "B4");
+  const table = q("#sheet table");
   await click(q("tbody td"));
   assert.equal(q(".namebox").textContent, "A2");
   const editor = q("input.formula-text");
@@ -248,6 +253,9 @@ test("Narrow screens can select a cell, edit and return without keyboard shortcu
   assert.equal(q("tbody td").textContent, "West");
   await click(q(".sheet-path"));
   assert.equal(q("#sheet").hidden, true);
+  await click(q(".boss"));
+  assert.equal(q("#sheet table"), table);
+  assert.equal(q("tbody td").textContent, "West");
 });
 
 test("The sheet returns keyboard focus and preserves an unfinished edit", async (t) => {

@@ -1,6 +1,9 @@
 #sheet[hidden] {
   display: none !important;
 }
+html:has(#sheet:not([hidden])) {
+  overflow: hidden;
+}
 #sheet {
   --pine: #116043;
   --leaf: #147b52;
@@ -445,6 +448,12 @@
     display: none;
   }
 }
+@media (pointer: coarse) {
+  #sheet .formula-text,
+  .floor .search input {
+    font-size: 16px;
+  }
+}
 @media (pointer: coarse) and (min-height: 520px) {
   #sheet {
     --row: 44px;
@@ -455,10 +464,8 @@
   }
 }
 @media (max-height: 460px) {
-  #sheet .book-tools {
-    display: none;
-  }
   #sheet .book-title,
+  #sheet .book-tools,
   #sheet .formula-row {
     padding-block: 2px;
   }
@@ -470,6 +477,26 @@
   }
   #sheet .book-head th {
     height: 27px;
+  }
+}
+/* Share a row in landscape so the grid and edit controls stay reachable. */
+@media (max-height: 460px) and (min-width: 540px) {
+  #sheet .sheet-app {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+  }
+  #sheet :is(.book-title, .book-view, .sheet-tabs) {
+    grid-column: 1 / -1;
+  }
+  #sheet :is(.book-unit, .book-calc, .sheet-keys) {
+    display: none;
+  }
+  #sheet .book-tools {
+    padding-inline: 5px;
+  }
+  #sheet .formula-row {
+    min-width: 0;
+    padding-inline: 4px;
   }
 }
 :root:not(.light) #sheet {

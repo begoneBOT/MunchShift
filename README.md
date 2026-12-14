@@ -13,7 +13,11 @@ Spend a simulated day at Ternline, a fictional ferry company. Switch between thr
 - The theme starts black. Select the sun or moon to change it. Only that preference is saved when browser storage is available.
 - **Reshuffle the day** and reload both reset all three desks and discard workbook edits.
 
+On a phone, the workbook opens with the team names and planned hours in view. Tap a cell, choose **Edit cell**, then tap the check mark to apply the change. In landscape, Undo, Redo and Edit share a row with the formula bar. Swipe the grid horizontally for additional columns.
+
 ## Development
+
+The workbook is created on first use and reused for the rest of the session. Opening it pauses the desk. Returning to the desk preserves the workbook's selection and history.
 
 The current edition uses plain JavaScript, CSS and SVG. It includes no runtime dependencies. The first release was a different implementation, preserved with its original license in [the historical snapshot](https://github.com/begoneBOT/MunchShift/tree/beb9232).
 
